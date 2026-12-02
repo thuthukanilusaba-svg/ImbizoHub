@@ -556,10 +556,12 @@ export default function HomeScreen() {
 
         {/* MOVED (product decision): this used to sit down in
             ListFooter, below "Recent listings" and right above the
-            trust section — now grouped here instead, between "See what
-            people want" and "Selling on WhatsApp?", alongside the
-            app's other secondary/utility entry points rather than
-            trailing at the very bottom of the whole feed. */}
+            trust section — now grouped here instead, below "See what
+            people want to buy", alongside the app's other secondary
+            utility entry points rather than trailing at the very
+            bottom of the whole feed. (It originally sat above the
+            "Selling on WhatsApp?" card, which was removed 2 Dec 2026 —
+            see the note further down.) */}
         <TouchableOpacity
           style={styles.vanBanner}
           onPress={() => router.push('/hirevan')}
@@ -602,20 +604,25 @@ export default function HomeScreen() {
           <Text style={styles.vanBannerArrow}>›</Text>
         </TouchableOpacity>
 
-        <TouchableOpacity
-          style={styles.whatsappBanner}
-          onPress={() => router.push('/whatsapp-import')}
-          activeOpacity={0.85}
-        >
-          <View style={styles.vanBannerLeft}>
-            <Text style={styles.vanBannerEmoji}>💬</Text>
-            <View style={styles.vanBannerTextCol}>
-              <Text style={styles.vanBannerTitle}>Selling on WhatsApp?</Text>
-              <Text style={styles.vanBannerSub}>Paste your whole catalog — import it all at once</Text>
-            </View>
-          </View>
-          <Text style={styles.vanBannerArrow}>›</Text>
-        </TouchableOpacity>
+        {/* REMOVED 2 Dec 2026 (product decision): the "Selling on
+            WhatsApp? — Paste your whole catalog" card used to sit here,
+            linking to /whatsapp-import. Taken off the home screen
+            because it read as an invitation to abandon WhatsApp
+            selling, which nobody in Bulawayo is going to do.
+
+            ONLY THE CARD WAS REMOVED. /whatsapp-import still exists and
+            still works (whatsapp-import.tsx, ~35KB), and
+            styles.whatsappBanner below is deliberately left in place.
+            Restoring this is one block, not a rebuild.
+
+            Worth recording honestly: the card had almost no chance to
+            fail on its own merits. In the weeks it was live the app was
+            averaging close to zero sessions a day, so "it did not work"
+            is not something the data can actually support. If seller
+            signups ever become the bottleneck again, this is the
+            cheapest thing to put back — it asks a seller to paste a
+            list they have already written, not to change how they
+            sell. */}
 
         {featuredListing && (
           <View style={styles.section}>
